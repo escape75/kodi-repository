@@ -25,7 +25,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.18" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.32" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -44,6 +44,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- Restore quick window animations; prepack skin artwork into lossless Kodi XBT textures for a navigation performance test; retain dark source and context dialogs.</news>
+		<news>Standardize primary interface surfaces to approximately 20% transparency (80% opacity), preserving existing colors, gradients, borders, focus styling and animations. Retain native packed textures.</news>
 	</extension>
 </addon></addons>
