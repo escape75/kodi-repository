@@ -7,7 +7,7 @@ on:
       - main
     paths:
       - 'repository.konflux/**'
-      - 'skin.konflux/**'
+      - 'packages/**'
       - '.github/workflows/build-repository.yml'
   workflow_dispatch:
 
@@ -22,10 +22,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build packages and repository index
+      - name: Build Kodi repository
         run: |
           python3 - <<'PY'
-          from pathlib import Path
+          from pathlib import Path, PurePosixPath
           import hashlib
           import shutil
           import xml.etree.ElementTree as ET
@@ -35,71 +35,199 @@ jobs:
           public.mkdir(exist_ok=True)
 
           addons = ET.Element("addons")
-          sources = [
-              Path("repository.konflux"),
-              Path("skin.konflux")
-          ]
+          addon_ids = set()
 
-          count = 0
-
-          for source in sources:
-              addon_file = source / "addon.xml"
-
-              if not addon_file.is_file():
-                  continue
-
-              tree = ET.parse(addon_file)
-              addon = tree.getroot()
-
-              addon_id = addon.get("id")
+          def register(addon):
+              aid = addon.get("id")
               version = addon.get("version")
 
-              if not addon_id or not version:
-                  raise RuntimeError(f"Invalid addon.xml: {addon_file}")
+              if not aid or not version:
+                  raise RuntimeError("Missing add-on ID or version")
 
-              if source.name != addon_id:
-                  raise RuntimeError(
-                      f"Folder {source.name} does not match ID {addon_id}"
+              if aid in addon_ids:
+                  raise RuntimeError(f"Duplicate add-on: {aid}")
+
+              addon_ids.add(aid)
+              return aid, version
+
+          def copy_assets(addon, source, target):
+              assets = addon.find("assets")
+              if assets is None:
+                  return
+
+              for asset in assets:
+                  if not asset.text:
+                      continue
+
+                  rel = PurePosixPath(asset.text.strip())
+
+                  if rel.is_absolute() or ".." in rel.parts:
+                      raise RuntimeError("Invalid asset path")
+
+                  original = source.joinpath(*rel.parts)
+
+                  if original.is_file():
+                      destination = target.joinpath(*rel.parts)
+                      destination.parent.mkdir(
+                          parents=True, exist_ok=True
+                      )
+                      shutil.copy2(original, destination)
+
+          # Build repository add-on from its source folder.
+          repo = Path("repository.konflux")
+          repo_xml = repo / "addon.xml"
+
+          if not repo_xml.is_file():
+              raise RuntimeError("Missing repository.konflux/addon.xml")
+
+          addon = ET.parse(repo_xml).getroot()
+          aid, version = register(addon)
+
+          if aid != "repository.konflux":
+              raise RuntimeError("Unexpected repository add-on ID")
+
+          target = public / aid
+          target.mkdir(parents=True, exist_ok=True)
+
+          shutil.copy2(repo_xml, target / "addon.xml")
+          copy_assets(addon, repo, target)
+
+          repo_zip = target / f"{aid}-{version}.zip"
+
+          with zipfile.ZipFile(
+              repo_zip, "w", zipfile.ZIP_DEFLATED
+          ) as archive:
+              for file in sorted(repo.rglob("*")):
+                  if file.is_file():
+                      archive.write(
+                          file,
+                          (Path(aid) / file.relative_to(repo)).as_posix()
+                      )
+
+          addons.append(addon)
+
+          # Process skin ZIP packages from packages/.
+          package_dir = Path("packages")
+          packages = sorted(package_dir.glob("*.zip"))
+
+          if not packages:
+              raise RuntimeError("No ZIP packages found in packages/")
+
+          skin_found = False
+
+          for package in packages:
+              print(f"Inspecting {package.name}")
+
+              with zipfile.ZipFile(package) as source:
+                  entries = source.infolist()
+
+                  addon_files = [
+                      entry for entry in entries
+                      if PurePosixPath(entry.filename).name == "addon.xml"
+                      and not entry.is_dir()
+                  ]
+
+                  if len(addon_files) != 1:
+                      raise RuntimeError(
+                          f"{package.name}: expected exactly one addon.xml"
+                      )
+
+                  xml_entry = addon_files[0]
+                  addon_root = PurePosixPath(xml_entry.filename).parent
+
+                  addon = ET.fromstring(source.read(xml_entry))
+                  aid, version = register(addon)
+
+                  if aid != "skin.konflux":
+                      raise RuntimeError(
+                          f"Unexpected add-on ID in {package.name}: {aid}"
+                      )
+
+                  target = public / aid
+                  target.mkdir(parents=True, exist_ok=True)
+
+                  # Publish the add-on metadata.
+                  (target / "addon.xml").write_bytes(
+                      source.read(xml_entry)
                   )
 
-              target = public / addon_id
-              target.mkdir(parents=True, exist_ok=True)
+                  # Publish the skin ZIP using Kodi's expected filename
+                  # and directory structure.
+                  output_zip = target / f"{aid}-{version}.zip"
 
-              # Copy repository metadata files.
-              for filename in ("addon.xml", "icon.png", "fanart.jpg"):
-                  original = source / filename
-                  if original.is_file():
-                      shutil.copy2(original, target / filename)
+                  with zipfile.ZipFile(
+                      output_zip, "w", zipfile.ZIP_DEFLATED
+                  ) as output:
 
-              # Build ZIP with the add-on ID as its root folder.
-              zip_path = target / f"{addon_id}-{version}.zip"
+                      written = set()
 
-              with zipfile.ZipFile(
-                  zip_path, "w", zipfile.ZIP_DEFLATED
-              ) as archive:
-                  for file in sorted(source.rglob("*")):
-                      if file.is_file():
-                          archive.write(
-                              file,
-                              (Path(addon_id) / file.relative_to(source)).as_posix()
+                      for entry in entries:
+                          if entry.is_dir():
+                              continue
+
+                          path = PurePosixPath(entry.filename)
+
+                          if path.is_absolute() or ".." in path.parts:
+                              raise RuntimeError(
+                                  f"Unsafe ZIP path: {entry.filename}"
+                              )
+
+                          try:
+                              relative = path.relative_to(addon_root)
+                          except ValueError:
+                              continue
+
+                          if not relative.parts:
+                              continue
+
+                          name = f"{aid}/{relative.as_posix()}"
+
+                          if name in written:
+                              raise RuntimeError(
+                                  f"Duplicate ZIP entry: {name}"
+                              )
+
+                          written.add(name)
+                          output.writestr(
+                              name, source.read(entry)
                           )
 
-              # Generate ZIP checksum.
-              digest = hashlib.md5(zip_path.read_bytes()).hexdigest()
-              zip_path.with_suffix(".zip.md5").write_text(
-                  f"{digest} *{zip_path.name}\n",
-                  encoding="ascii"
-              )
+                  # Publish icon, fanart and screenshots referenced
+                  # by the add-on metadata.
+                  assets = addon.find("assets")
 
-              addons.append(addon)
-              count += 1
+                  if assets is not None:
+                      for asset in assets:
+                          if not asset.text:
+                              continue
 
-              print(f"Packaged {addon_id} version {version}")
+                          rel = PurePosixPath(asset.text.strip())
 
-          if count == 0:
-              raise RuntimeError("No valid Kodi add-ons found")
+                          if rel.is_absolute() or ".." in rel.parts:
+                              raise RuntimeError("Invalid asset path")
 
-          # Generate master addons.xml.
+                          member = (
+                              addon_root / rel
+                          ).as_posix()
+
+                          if member in source.namelist():
+                              destination = target.joinpath(*rel.parts)
+                              destination.parent.mkdir(
+                                  parents=True, exist_ok=True
+                              )
+                              destination.write_bytes(
+                                  source.read(member)
+                              )
+
+                  addons.append(addon)
+                  skin_found = True
+
+                  print(f"Published {aid} version {version}")
+
+          if not skin_found:
+              raise RuntimeError("No skin package was published")
+
+          # Generate master repository index.
           xml_data = ET.tostring(
               addons,
               encoding="UTF-8",
@@ -108,7 +236,6 @@ jobs:
 
           (public / "addons.xml").write_bytes(xml_data)
 
-          # Generate master XML checksum.
           digest = hashlib.md5(xml_data).hexdigest()
 
           (public / "addons.xml.md5").write_text(
@@ -116,7 +243,7 @@ jobs:
               encoding="ascii"
           )
 
-          print(f"Repository generated with {count} add-on(s).")
+          print(f"Repository built with {len(addons)} add-ons.")
           PY
 
       - name: Commit generated files
