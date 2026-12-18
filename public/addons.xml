@@ -25,7 +25,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.13" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.14" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -44,6 +44,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- Up/down spin arrows are now small outlined triangles that match the radio buttons</news>
+		<news>- Settings windows no longer have the lighter panel on the right; it now matches the left side. Faster return to the home screen</news>
 	</extension>
 </addon></addons>
