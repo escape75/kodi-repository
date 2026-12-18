@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.konflux" version="1.0.6" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.7" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
+		<!-- optional helpers; the skin works without them -->
+		<import addon="script.globalsearch" optional="true"/>
+		<import addon="script.artistslideshow" optional="true"/>
+		<import addon="resource.images.weathericons.default" optional="true"/>
+		<import addon="resource.images.weatherfanart.multi" optional="true"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false" effectslowdown="1.0">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="1080p" />
@@ -18,7 +23,9 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- Player screen: full-width top bar, line-style seek marker, flatter round buttons
-- Calmer, bluer glow behind the home screen logo</news>
+		<news>- System info: menu text no longer touches the right edge
+- Boot logo script never overwrites a saved original, survives skin updates
+- Keyboard header image fixed on case-sensitive systems; missing font added to two font sets; Arial set is now marked Unicode
+- New add-on screenshots</news>
 	</extension>
 </addon>
