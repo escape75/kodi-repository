@@ -1,10 +1,264 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Konflux Kodi Repository</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+
+    <title>KONFLUX - Kodi Skin Repository</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            color: #e5edfa;
+            background:
+                radial-gradient(ellipse at 50% 0%,
+                    #172b49 0%, transparent 55%),
+                #080d18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 75px;
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #a6caff;
+            background: linear-gradient(135deg,
+                #274b7c, #14233b);
+            border: 1px solid #355782;
+        }
+
+        header h2 {
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .tag {
+            margin-left: auto;
+            color: #8eb8ef;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .intro {
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            color: #77a9e8;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(42px, 8vw, 64px);
+            letter-spacing: -2px;
+            margin: 15px 0;
+        }
+
+        .subtitle {
+            color: #a4b3ca;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        .download {
+            background: linear-gradient(145deg,
+                #122039, #101827);
+            border: 1px solid #293e5f;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px #0005;
+        }
+
+        .download h2 {
+            margin-top: 0;
+            font-size: 23px;
+        }
+
+        .download p {
+            color: #a4b3ca;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding: 17px 20px;
+            background: linear-gradient(135deg,
+                #416fab, #31578d);
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 650;
+            transition: filter .2s, transform .2s;
+        }
+
+        .button:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #a6caff;
+            outline-offset: 4px;
+        }
+
+        .compatibility {
+            text-align: center;
+            color: #8195b2;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .install h2 {
+            font-size: 19px;
+        }
+
+        .install ol {
+            color: #a4b3ca;
+            line-height: 2.1;
+            padding-left: 22px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            border-top: 1px solid #24344d;
+            padding-top: 22px;
+            margin-top: 45px;
+            color: #7589a6;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #8eb8ef;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                margin-bottom: 50px;
+            }
+
+            .download {
+                padding: 24px;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Konflux Kodi Repository</h1>
-    <p>Repository hosting is configured.</p>
+
+<div class="container">
+
+    <header>
+        <div class="logo">K</div>
+        <h2>KONFLUX</h2>
+        <div class="tag">Official Repository</div>
+    </header>
+
+    <section class="intro">
+        <div class="eyebrow">ESCAPE75 PRESENTS</div>
+
+        <h1>KONFLUX</h1>
+
+        <p class="subtitle">
+            A modern dark-glass skin for Kodi.
+            Clean lines, refined visuals and a
+            distinctive home theatre experience.
+        </p>
+    </section>
+
+    <section class="download">
+        <h2>Get KONFLUX</h2>
+
+        <p>
+            Install the official KONFLUX repository
+            to access the skin and receive future
+            updates directly through Kodi.
+        </p>
+
+        <a class="button"
+           href="/repository.konflux/repository.konflux-1.0.0.zip">
+
+            ↓ &nbsp; Download Kodi Repository ZIP
+        </a>
+
+        <div class="compatibility">
+            Kodi 21 Omega and compatible newer releases
+        </div>
+    </section>
+
+    <section class="install">
+        <h2>Installation</h2>
+
+        <ol>
+            <li>Download the repository ZIP above.</li>
+            <li>
+                In Kodi, navigate to Add-ons →
+                Install from ZIP file.
+            </li>
+            <li>
+                Open KONFLUX Repository →
+                Skins → KONFLUX.
+            </li>
+        </ol>
+    </section>
+
+    <footer>
+        <span>© Escape75 · KONFLUX</span>
+
+        <span>
+            <a href="/addons.xml">Repository Index</a>
+            &nbsp; · &nbsp;
+            <a href="https://github.com/escape75/kodi-repository">
+                GitHub
+            </a>
+        </span>
+    </footer>
+
+</div>
+
 </body>
 </html>
