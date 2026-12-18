@@ -25,7 +25,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.32" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.33" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -44,6 +44,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Standardize primary interface surfaces to approximately 20% transparency (80% opacity), preserving existing colors, gradients, borders, focus styling and animations. Retain native packed textures.</news>
+		<news>Use a crisp stacked Kodi logo on Home and the optional KONFLUX boot splash, matching the menu palette. Remove the Home logo glow and retain packed textures.</news>
 	</extension>
 </addon></addons>
