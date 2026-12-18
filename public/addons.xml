@@ -25,4 +25,26 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
+</addon><addon id="skin.konflux" version="1.0.6" name="KONFLUX" provider-name="Escape75">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0" />
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false" effectslowdown="1.0">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="1080p" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">KONFLUX dark glass skin.</summary>
+		<description lang="en_GB">A modern dark glass skin, based on the Confluence skin by Jezz_X and Team Kodi.</description>
+		<platform>all</platform>
+		<license>GNU General Public License version 2</license>
+		<forum>https://forum.kodi.tv/forumdisplay.php?fid=125</forum>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+			<screenshot>resources/screenshot-01.jpg</screenshot>
+			<screenshot>resources/screenshot-02.jpg</screenshot>
+		</assets>
+		<news>- Player screen: full-width top bar, line-style seek marker, flatter round buttons
+- Calmer, bluer glow behind the home screen logo</news>
+	</extension>
 </addon></addons>
