@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<addons><addon id="repository.konflux" name="KONFLUX Repository" version="1.0.0" provider-name="Escape75">
+<addons><addon id="repository.konflux" name="KONFLUX Repository" version="1.0.1" provider-name="Escape75">
 
     <requires>
         <import addon="xbmc.addon" version="12.0.0" />
@@ -17,9 +17,7 @@
 
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">KONFLUX Add-on Repository</summary>
-        <description lang="en_GB">
-        Official add-on repository for the KONFLUX Kodi skin by Escape75.
-        </description>
+        <description lang="en_GB">Official add-on repository for the KONFLUX Kodi skin by Escape75.</description>
         <platform>all</platform>
         <website>https://kodi.sermak.ca/</website>
         <source>https://github.com/escape75/kodi-repository</source>
