@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.konflux" version="1.0.14" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.15" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -18,6 +18,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- Settings windows no longer have the lighter panel on the right; it now matches the left side. Faster return to the home screen</news>
+		<news>- Dark settings-style Add media source dialog; power-menu-style context menus with a dedicated close button; faster return to Home.</news>
 	</extension>
 </addon>
