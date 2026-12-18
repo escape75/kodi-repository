@@ -25,7 +25,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.39" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.41" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -44,6 +44,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Softened wallpaper contrast across all seven themes for improved interface readability.</news>
+		<news>Independent wallpaper themes and interface colour palettes.</news>
 	</extension>
 </addon></addons>
