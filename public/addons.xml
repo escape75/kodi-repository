@@ -18,7 +18,7 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">KONFLUX Add-on Repository</summary>
         <description lang="en_GB">
-            Official add-on repository for the KONFLUX Kodi skin by Escape75.
+        Official add-on repository for the KONFLUX Kodi skin by Escape75.
         </description>
         <platform>all</platform>
         <website>https://kodi.sermak.ca/</website>
