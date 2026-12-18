@@ -111,7 +111,10 @@ jobs:
           packages = sorted(package_dir.glob("*.zip"))
 
           if not packages:
-              raise RuntimeError("No ZIP packages found in packages/")
+              # Happens when the old zip is deleted before the new one is
+              # uploaded. Nothing to build yet, so finish without an error.
+              print("No ZIP packages found in packages/; nothing to publish.")
+              raise SystemExit(0)
 
           skin_found = False
 
