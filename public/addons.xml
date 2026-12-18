@@ -25,7 +25,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.7" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.11" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 		
@@ -49,9 +49,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- System info: menu text no longer touches the right edge
-- Boot logo script never overwrites a saved original, survives skin updates
-- Keyboard header image fixed on case-sensitive systems; missing font added to two font sets; Arial set is now marked Unicode
-- New add-on screenshots</news>
+		<news>- Cleanup: removed two unused OSD images, two licence files for fonts that are not included, and two unused depth settings</news>
 	</extension>
 </addon></addons>
