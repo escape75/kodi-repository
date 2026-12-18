@@ -1,0 +1,135 @@
+
+name: Build Kodi Repository
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'repository.konflux/**'
+      - 'skin.konflux/**'
+      - '.github/workflows/build-repository.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build packages and repository index
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import shutil
+          import xml.etree.ElementTree as ET
+          import zipfile
+
+          public = Path("public")
+          public.mkdir(exist_ok=True)
+
+          addons = ET.Element("addons")
+          sources = [
+              Path("repository.konflux"),
+              Path("skin.konflux")
+          ]
+
+          count = 0
+
+          for source in sources:
+              addon_file = source / "addon.xml"
+
+              if not addon_file.is_file():
+                  continue
+
+              tree = ET.parse(addon_file)
+              addon = tree.getroot()
+
+              addon_id = addon.get("id")
+              version = addon.get("version")
+
+              if not addon_id or not version:
+                  raise RuntimeError(f"Invalid addon.xml: {addon_file}")
+
+              if source.name != addon_id:
+                  raise RuntimeError(
+                      f"Folder {source.name} does not match ID {addon_id}"
+                  )
+
+              target = public / addon_id
+              target.mkdir(parents=True, exist_ok=True)
+
+              # Copy repository metadata files.
+              for filename in ("addon.xml", "icon.png", "fanart.jpg"):
+                  original = source / filename
+                  if original.is_file():
+                      shutil.copy2(original, target / filename)
+
+              # Build ZIP with the add-on ID as its root folder.
+              zip_path = target / f"{addon_id}-{version}.zip"
+
+              with zipfile.ZipFile(
+                  zip_path, "w", zipfile.ZIP_DEFLATED
+              ) as archive:
+                  for file in sorted(source.rglob("*")):
+                      if file.is_file():
+                          archive.write(
+                              file,
+                              (Path(addon_id) / file.relative_to(source)).as_posix()
+                          )
+
+              # Generate ZIP checksum.
+              digest = hashlib.md5(zip_path.read_bytes()).hexdigest()
+              zip_path.with_suffix(".zip.md5").write_text(
+                  f"{digest} *{zip_path.name}\n",
+                  encoding="ascii"
+              )
+
+              addons.append(addon)
+              count += 1
+
+              print(f"Packaged {addon_id} version {version}")
+
+          if count == 0:
+              raise RuntimeError("No valid Kodi add-ons found")
+
+          # Generate master addons.xml.
+          xml_data = ET.tostring(
+              addons,
+              encoding="UTF-8",
+              xml_declaration=True
+          )
+
+          (public / "addons.xml").write_bytes(xml_data)
+
+          # Generate master XML checksum.
+          digest = hashlib.md5(xml_data).hexdigest()
+
+          (public / "addons.xml.md5").write_text(
+              f"{digest}  addons.xml\n",
+              encoding="ascii"
+          )
+
+          print(f"Repository generated with {count} add-on(s).")
+          PY
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add public
+
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+
+          git commit -m "Build Kodi repository"
+          git push
