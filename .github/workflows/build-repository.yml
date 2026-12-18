@@ -88,6 +88,17 @@ jobs:
               aid, version = metadata(addon, "skin.konflux")
               return entries, xml_entry, addon, aid, version
 
+          # Generate a checksum from the finished ZIP, not the source package.
+          # Stream the file so large skin ZIPs do not need to fit in memory.
+          def write_zip_md5(zip_path):
+              digest = hashlib.md5()
+              with zip_path.open("rb") as source:
+                  for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              checksum_path = zip_path.with_name(zip_path.name + ".md5")
+              checksum_path.write_text(digest.hexdigest() + "\n", encoding="ascii")
+              print(f"Generated {checksum_path}: {digest.hexdigest()}")
+
           # Read versions from addon.xml, not from ZIP filenames.
           # Debian-style version ordering matches Kodi's versioning scheme.
           newest = None
@@ -136,11 +147,13 @@ jobs:
               info.external_attr = 0o100644 << 16
               archive.writestr(info, data)
 
-          with zipfile.ZipFile(target / f"{aid}-{version}.zip", "w") as archive:
+          output_zip = target / f"{aid}-{version}.zip"
+          with zipfile.ZipFile(output_zip, "w") as archive:
               for file in sorted(repo.rglob("*")):
                   if file.is_file():
                       name = (Path(aid) / file.relative_to(repo)).as_posix()
                       write_zip_entry(archive, name, file.read_bytes())
+          write_zip_md5(output_zip)
           addons.append(addon)
 
           # Publish only the newest skin in the repository index.
@@ -167,6 +180,7 @@ jobs:
                           raise RuntimeError(f"Duplicate ZIP entry: {name}")
                       written.add(name)
                       write_zip_entry(output, name, source.read(entry))
+              write_zip_md5(output_zip)
 
               for rel in asset_paths(addon):
                   member = (addon_root / rel).as_posix()
