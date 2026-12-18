@@ -25,14 +25,9 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.11" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.12" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		
-		<import addon="script.globalsearch" optional="true" />
-		<import addon="script.artistslideshow" optional="true" />
-		<import addon="resource.images.weathericons.default" optional="true" />
-		<import addon="resource.images.weatherfanart.multi" optional="true" />
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false" effectslowdown="1.0">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="1080p" />
@@ -49,6 +44,7 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>- Cleanup: removed two unused OSD images, two licence files for fonts that are not included, and two unused depth settings</news>
+		<news>- Space between the buttons in confirmation dialogs
+- No more "additional add-ons will be installed" dialog when installing</news>
 	</extension>
 </addon></addons>
