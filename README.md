@@ -2,7 +2,6 @@
   <img src="https://kodi.sermak.ca/favicon.svg" width="64">
 </p>
 
-<h4 align="center">ESCAPE75 PRESENTS</h4>
 <h1 align="center">KONFLUX</h1>
 
 <p align="center">
