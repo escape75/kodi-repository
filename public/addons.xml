@@ -23,7 +23,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.55" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.59" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -32,7 +32,7 @@
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">KONFLUX dark glass skin.</summary>
-		<description lang="en_GB">A modern dark glass skin, based on the Confluence skin by Jezz_X and Team Kodi.</description>
+		<description lang="en_GB">A modern dark glass skin, based on the Confluence skin by Jezz_X and Team Kodi (https://github.com/xbmc/skin.confluence).</description>
 		<platform>all</platform>
 		<license>GNU General Public License version 2</license>
 		<forum>https://forum.kodi.tv/forumdisplay.php?fid=125</forum>
@@ -42,6 +42,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Clarified video ratings and file sizes, and refined metadata alignment across media listings.</news>
+		<news>Unified Home playback controls in a blue-outlined glass card with larger, matching circular buttons; consolidated the release changelog and refreshed the Home and Music Library screenshots.</news>
 	</extension>
 </addon></addons>
