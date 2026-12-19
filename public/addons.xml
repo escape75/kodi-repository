@@ -23,7 +23,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.60" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.65" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -42,6 +42,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Completed the dark glass style across secondary dialogs and playback panels; restored visualisation settings, improved playback availability and recording state, corrected navigation, and removed obsolete resources.</news>
+		<news>Switched to a smaller JPEG boot logo. Updated side menu help, channel number entry and slideshow controls.</news>
 	</extension>
 </addon></addons>
