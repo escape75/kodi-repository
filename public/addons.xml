@@ -23,7 +23,7 @@
         <source>https://github.com/escape75/kodi-repository</source>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.70" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.72" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -42,6 +42,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Updated Roboto Regular and Bold to version 3.015, reducing bundled font size.</news>
+		<news>Updated the Home and Music Library screenshots to 1920×1080 and fixed the colour formatting of the automatic shutdown timer in Faroese.</news>
 	</extension>
 </addon></addons>
