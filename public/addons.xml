@@ -21,6 +21,10 @@
         <platform>all</platform>
         <website>https://kodi.sermak.ca/</website>
         <source>https://github.com/escape75/kodi-repository</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
     </extension>
 
 </addon><addon id="skin.konflux" version="1.0.89" name="KONFLUX" provider-name="Escape75">
