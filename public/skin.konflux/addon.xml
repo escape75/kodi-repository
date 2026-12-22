@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<addon id="skin.konflux" version="1.0.72" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.73" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -18,6 +18,6 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>Updated the Home and Music Library screenshots to 1920×1080 and fixed the colour formatting of the automatic shutdown timer in Faroese.</news>
+		<news>Updated add-on art and browse icons, added a duration clock beside list lengths, refreshed TV and media overlay backgrounds, and removed the unused settings background.</news>
 	</extension>
 </addon>
