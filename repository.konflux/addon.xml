@@ -27,6 +27,10 @@
         <platform>all</platform>
         <website>https://kodi.sermak.ca/</website>
         <source>https://github.com/escape75/kodi-repository</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/fanart.jpg</fanart>
+        </assets>
     </extension>
 
 </addon>
