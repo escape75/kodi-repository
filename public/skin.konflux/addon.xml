@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<addon id="skin.konflux" version="1.0.98" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.99" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -138,10 +138,11 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>[B]1.0.95 - Playback header translations[/B]
+		<news>[B]1.0.99[/B]
 
-- Added compact Chapter, End time and Time headings in all 74 languages. The clock label now refers specifically to the current time.
-- Widened both time columns and used compact AM and PM labels where needed. The close button and mute icon keep their positions.
-- Fixed the question marks in both Greek boot logo prompts.</news>
+- Right-side selection cutouts use smaller widths for compact metadata across file lists, music, playlist editing, add-ons and PVR. Both File Manager panes use the same layout.
+- Fixed sideways focus between video transport and options when TV or 3D controls are unavailable.
+- Dismissing first-run side menu help with Back or the close button now counts as having seen it.
+- The speed dialog returns to the video controls only during active fullscreen video playback.</news>
 	</extension>
 </addon>
