@@ -27,7 +27,7 @@
         </assets>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.95" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.98" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
