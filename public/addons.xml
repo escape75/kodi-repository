@@ -27,7 +27,7 @@
         </assets>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.99" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.100" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -166,7 +166,13 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>[B]1.0.99[/B]
+		<news>[B]1.0.100[/B]
+
+- Keep broken add-on warnings inside the scrollable information pane.
+- Use transparent assets for intentionally blank textures.
+- Hide empty weather readings and show a forecast count only when days are available.
+
+[B]1.0.99[/B]
 
 - Right-side selection cutouts use smaller widths for compact metadata across file lists, music, playlist editing, add-ons and PVR. Both File Manager panes use the same layout.
 - Fixed sideways focus between video transport and options when TV or 3D controls are unavailable.
