@@ -27,7 +27,7 @@
         </assets>
     </extension>
 
-</addon><addon id="skin.konflux" version="1.0.101" name="KONFLUX" provider-name="Escape75">
+</addon><addon id="skin.konflux" version="1.0.102" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
 	</requires>
@@ -166,7 +166,15 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>[B]1.0.101[/B]
+		<news>[B]1.0.102[/B]
+
+- Match the Home shelf layout and glass backdrop across Weather, Movies, TV Shows and Music.
+- Align cover rows, center focused titles across the media shelves and refine artwork borders and accent outlines.
+- Show the Movies, TV Shows and Music submenus immediately and refresh their shelves when libraries receive content, after scans and on returning to Home.
+- Show configured add-on shortcuts in a text-only bar with a clean join beneath the Home submenu.
+- Use a larger, pulsing mute icon on Home and in the playback OSD.
+
+[B]1.0.101[/B]
 
 - Show recently added movies on the home shelf after the first library scan.
 - Show current weather in place of the Kodi logo, with grey text and scrolling for long conditions.
