@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<addon id="skin.konflux" version="1.0.102" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.103" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -138,7 +138,14 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>[B]1.0.102[/B]
+		<news>[B]1.0.103[/B]
+
+- Enable the TV Shows playlist toggle when the library contains TV shows.
+- Space out the duration, year and aired date in video list view 504 and Global Search.
+- Reset the saved Home menu focus when Master profile hide toggles change.
+- Remove an unused mute texture and subtitle download string.
+
+[B]1.0.102[/B]
 
 - Match the Home shelf layout and glass backdrop across Weather, Movies, TV Shows and Music.
 - Align cover rows, center focused titles across the media shelves and refine artwork borders and accent outlines.
