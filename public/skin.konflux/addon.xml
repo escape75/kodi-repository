@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<addon id="skin.konflux" version="1.0.105" name="KONFLUX" provider-name="Escape75">
+<addon id="skin.konflux" version="1.0.111" name="KONFLUX" provider-name="Escape75">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -138,9 +138,41 @@
 			<screenshot>resources/screenshot-01.jpg</screenshot>
 			<screenshot>resources/screenshot-02.jpg</screenshot>
 		</assets>
-		<news>[B]1.0.105[/B]
+		<news>[B]1.0.111[/B]
+
+- Use the standard daily forecast when a weather provider reports extended daily data as unavailable.
+- Recover the original splash files if a boot-logo change fails.
+
+[B]1.0.110[/B]
+
+- Give close buttons rounded rectangular backgrounds and a slightly bolder X across all accent colors.
+
+[B]1.0.109[/B]
+
+- Simplify list cutouts to short, normal and long presets with extra room for Massive fonts.
+- Remove the per-translation width tables.
+
+[B]1.0.108[/B]
+
+- Fit add-on status cutouts to translated text using measured width groups.
+- Adjust file sizes, durations and recording dates for each font set.
+- Keep album track metadata clear of the duration and recording labels clear of overlay icons.
+
+[B]1.0.107[/B]
+
+- Widen add-on status, size and PVR recording date columns with Massive fonts.
+- Allow more room for file sizes and durations in file lists, File Manager, Live TV and the music playlist editor with Massive fonts.
+
+[B]1.0.106[/B]
+
+- Use image and label controls for add-on and PVR recording selection cutouts.
+- Keep scrolling settings and lyrics headings clear of the close button.
+- Show the song title and song selection prompt separately in the lyrics popup.
+
+[B]1.0.105[/B]
 
 - Use round close buttons throughout the skin, with the existing click areas and theme-specific focus colours.
+- Match selection-list headers to the other popups and keep scrolling titles clear of the close button.
 
 [B]1.0.104[/B]
 
